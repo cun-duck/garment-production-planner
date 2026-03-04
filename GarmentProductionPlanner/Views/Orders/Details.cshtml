@@ -1,0 +1,81 @@
+@model GarmentProductionPlanner.Models.ProductionOrder
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-4 overflow-hidden mb-4">
+                <div class="card-header bg-info text-white py-3 d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="bi bi-info-circle me-2"></i> Spesifikasi Order</h4>
+                    <span class="badge bg-light text-info rounded-pill fw-bold">@Model.Status</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <tbody>
+                                <tr>
+                                    <th class="ps-4 bg-light border-end" style="width: 30%">Order Number</th>
+                                    <td class="ps-4 fw-bold">@Model.OrderNumber</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-4 bg-light border-end">Client Name</th>
+                                    <td class="ps-4">@Model.ClientName</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-4 bg-light border-end">Product Type</th>
+                                    <td class="ps-4">@Model.ProductType</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-4 bg-light border-end">Fabric Type</th>
+                                    <td class="ps-4">@Model.FabricType</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-4 bg-light border-end">Jumlah</th>
+                                    <td class="ps-4">@Model.Quantity.ToString("N0") potong</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-4 bg-light border-end">Deadline</th>
+                                    <td class="ps-4">@Model.Deadline.ToString("dd MMMM yyyy")</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            @if (Model.EstimatedProductionDays.HasValue)
+            {
+                <div class="card shadow-sm border-0 rounded-4 overflow-hidden mb-4 border-start border-5 @(Model.RiskLevel == "High" ? "border-danger" : Model.RiskLevel == "Medium" ? "border-warning" : "border-success")">
+                    <div class="card-body p-4 bg-light bg-opacity-10">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="mb-0 text-primary fw-bold"><i class="bi bi-robot me-2"></i> Rekomendasi Produksi AI</h5>
+                            <span class="badge @(Model.RiskLevel == "Tinggi" ? "bg-danger" : Model.RiskLevel == "Sedang" ? "bg-warning text-dark" : "bg-success") rounded-pill px-3 py-2">
+                                Risiko @Model.RiskLevel 
+                            </span>
+                        </div>
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center border-end">
+                                <div class="display-6 fw-bold">@Model.EstimatedProductionDays</div>
+                                <div class="text-muted small text-uppercase">Est. Hari</div>
+                            </div>
+                            <div class="col-md-9 ps-4">
+                                <p class="mb-0 fst-italic text-secondary">"@Model.AiNotes"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="d-flex justify-content-between mt-3">
+                <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Kembali</a>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2 mb-2"><i class="bi bi-pencil"></i> Ubah Order</a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger mb-2"><i class="bi bi-trash"></i> Hapus</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

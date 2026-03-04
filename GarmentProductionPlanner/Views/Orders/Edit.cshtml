@@ -1,0 +1,122 @@
+@model GarmentProductionPlanner.Models.ProductionOrder
+
+@{
+    ViewData["Title"] = "Edit Order";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="card shadow border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-warning text-dark py-3 d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i> Ubah Order: @Model.OrderNumber</h4>
+                    <span class="badge bg-white text-dark rounded-pill shadow-sm small">ID: @Model.Id</span>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="CreatedAt" />
+
+                        <div class="row g-3">
+                            <!-- Basic Info Section -->
+                            <div class="col-12"><h6 class="text-uppercase text-muted small border-bottom pb-2">Informasi Dasar</h6></div>
+                            <div class="col-md-6">
+                                <label asp-for="OrderNumber" class="form-label fw-bold small"></label>
+                                <input asp-for="OrderNumber" class="form-control" />
+                                <span asp-validation-for="OrderNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ClientName" class="form-label fw-bold small"></label>
+                                <input asp-for="ClientName" class="form-control" />
+                                <span asp-validation-for="ClientName" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Production Details Section -->
+                            <div class="col-12 mt-4"><h6 class="text-uppercase text-muted small border-bottom pb-2">Detail Produksi</h6></div>
+                            <div class="col-md-4">
+                                <label asp-for="ProductType" class="form-label fw-bold small"></label>
+                                <select asp-for="ProductType" class="form-select">
+                                    <option value="T-shirt">Kaos (T-shirt)</option>
+                                    <option value="Polo">Poloshirt</option>
+                                    <option value="Hoodie">Jaket Hoodie</option>
+                                </select>
+                                <span asp-validation-for="ProductType" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="FabricType" class="form-label fw-bold small"></label>
+                                <select asp-for="FabricType" class="form-select">
+                                    <option value="Cotton">Katun (Cotton)</option>
+                                    <option value="Polyester">Poliester</option>
+                                    <option value="Denim">Denim</option>
+                                </select>
+                                <span asp-validation-for="FabricType" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Status" class="form-label fw-bold small"></label>
+                                <select asp-for="Status" class="form-select">
+                                    <option value="Pending">Tertunda (Pending)</option>
+                                    <option value="Cutting">Pemotongan (Cutting)</option>
+                                    <option value="Sewing">Penjahitan (Sewing)</option>
+                                    <option value="Finishing">Penyelesaian (Finishing)</option>
+                                    <option value="Done">Selesai (Done)</option>
+                                </select>
+                                <span asp-validation-for="Status" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mt-3">
+                                <label asp-for="Quantity" class="form-label fw-bold small"></label>
+                                <input asp-for="Quantity" type="number" class="form-control" />
+                                <span asp-validation-for="Quantity" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mt-3">
+                                <label asp-for="Deadline" class="form-label fw-bold small"></label>
+                                <input asp-for="Deadline" class="form-control" />
+                                <span asp-validation-for="Deadline" class="text-danger small"></span>
+                            </div>
+
+                            <!-- AI Recommendation Override Section -->
+                            <div class="col-12 mt-4">
+                                <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                                    <h6 class="text-uppercase text-muted small mb-0">Optimasi AI (Override)</h6>
+                                    <div class="form-check form-switch border-start ps-4">
+                                        <input class="form-check-input" type="checkbox" name="enableAi" id="enableAi" value="true" style="width: 2.5em;">
+                                        <label class="form-check-label small fw-bold text-primary" for="enableAi">Hitung Ulang dengan AI</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="EstimatedProductionDays" class="form-label fw-bold small"></label>
+                                <input asp-for="EstimatedProductionDays" type="number" class="form-control bg-light" placeholder="Saran AI" />
+                                <span asp-validation-for="EstimatedProductionDays" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="RiskLevel" class="form-label fw-bold small"></label>
+                                <select asp-for="RiskLevel" class="form-select bg-light">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                                <span asp-validation-for="RiskLevel" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="AiNotes" class="form-label fw-bold small"></label>
+                                <textarea asp-for="AiNotes" class="form-control bg-light text-muted small" rows="1" placeholder="AI Context"></textarea>
+                                <span asp-validation-for="AiNotes" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Batalkan Perubahan</a>
+                            <button type="submit" class="btn btn-primary px-4 shadow-sm"><i class="bi bi-check2-circle"></i> Simpan Perubahan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
